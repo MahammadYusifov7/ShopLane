@@ -1,0 +1,381 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="src/output.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+    <title>ShopLane - A place for shopping</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+        body * {
+            font-family: 'Montserrat';
+        }
+
+        .menubarfix {
+            position: fixed;
+            width: 100%;
+            background-color: white;
+            z-index: 999;
+        }
+
+        .swiper {
+            width: 100%;
+            height: 100%;
+        }
+
+        .swiper-slide {
+            text-align: center;
+            font-size: 18px;
+            background: #444;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .swiper-slide img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .autoplay-progress {
+            position: absolute;
+            right: 16px;
+            bottom: 16px;
+            z-index: 10;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--swiper-theme-color);
+        }
+
+        .autoplay-progress svg {
+            --progress: 0;
+            position: absolute;
+            left: 0;
+            top: 0px;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            stroke-width: 4px;
+            stroke: var(--swiper-theme-color);
+            fill: none;
+            stroke-dashoffset: calc(125.6px * (1 - var(--progress)));
+            stroke-dasharray: 125.6;
+            transform: rotate(-90deg);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div>
+            <div id="fixmenumobil" class="mobil-menu md:hidden lg:hidden xl:hidden relative">
+                <div class="flex items-center justify-evenly text-center p-4 shadow-2xl">
+                    <div class="logo">
+                        <a href="">
+                            <h4 class="text-[24px] font-medium"><span class="text-[#009688]">SHOP</span>LANE</h4>
+                        </a>
+                    </div>
+                    <div class="icons flex items-center justify-between text-center gap-4">
+                        <i onclick="opencart()"
+                            class="fa-solid fa-cart-shopping text-[24px] text-[#009688] m-auto relative"><span
+                                class="absolute left-auto -ml-2 -top-1.5 rounded-full bg-black px-1 py-0 text-xs text-white cart-count"></span></i>
+                        <i onclick="toggleWishlistModal()"
+                            class="fa-regular fa-heart text-[24px] text-[#009688] cursor-pointer"></i>
+                        <i onclick="menucontrol()" class="fa-solid fa-bars text-[24px] text-[#009688] m-auto"></i>
+                    </div>
+                </div>
+                <div id="menubar"
+                    class="menu-list absolute top-0 left-[-100%] bg-[#009688] h-[100vh] w-[50%] duration-500 z-50">
+                    <div class="flex items-center justify-end-safe p-2">
+                        <i onclick="menucontrol()" class="fa-solid fa-xmark text-[24px] text-amber-50"></i>
+                    </div>
+                    <ul class="flex items-center justify-center flex-col gap-8 mt-7.5">
+                        <li><a href="#top" class="text-[16px] text-amber-50">HOME</a></li>
+                        <li><a href="#clothings-section" class="text-[16px] text-amber-50">CLOTHINGS</a></li>
+                        <li><a href="#about" class="text-[16px] text-amber-50">ABOUT US</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div id="fixmenu" class="desktop-menu hidden md:block lg:block xl:block">
+                <div class="flex items-center justify-evenly text-center p-4 shadow-2xl">
+                    <div class="logo">
+                        <a href="">
+                            <h4 class="text-[30px] font-medium"><span class="text-[#009688]">SHOP</span>LANE</h4>
+                        </a>
+                    </div>
+                    <div class="desktop-list">
+                        <ul class="flex items-center justify-center gap-5">
+                            <li><a href="#top"
+                                    class="text-[18px] font-medium hover:text-[#009688] duration-300">HOME</a>
+                            </li>
+                            <li><a href="#clothings-section"
+                                    class="text-[18px] font-medium hover:text-[#009688] duration-300">CLOTHINGS</a></li>
+                            <li><a href="#about" class="text-[18px] font-medium hover:text-[#009688] duration-300">ABOUT
+                                    US</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="desktop-icons flex items-center justify-between text-center gap-4">
+                        <i onclick="opencart()"
+                            class="fa-solid fa-cart-shopping text-[24px] text-[#009688] hover:text-[#014d45] m-auto cursor-pointer relative">
+                            <span
+                                class="absolute left-auto -ml-2 -top-1.5 rounded-full bg-black px-1 py-0 text-xs text-white cart-count"></span>
+                        </i>
+                        <i onclick="toggleWishlistModal()"
+                            class="fa-regular fa-heart text-[24px] text-[#009688] cursor-pointer"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </header>
+    <main>
+
+        <section>
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="img/slider1.png" alt=""></div>
+                    <div class="swiper-slide"><img src="img/slider2.png" alt=""></div>
+                    <div class="swiper-slide"><img src="img/slider3.png" alt=""></div>
+                    <div class="swiper-slide"><img src="img/slider4.png" alt=""></div>
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="autoplay-progress">
+                    <svg viewBox="0 0 48 48">
+                        <circle cx="24" cy="24" r="20"></circle>
+                    </svg>
+                    <span></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="p-8 lg:p-16">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 justify-items-center">
+                <div class="flex flex-col items-center gap-2">
+                    <div
+                        class="bg-[#009688] hover:bg-[#014d45] duration-300 cursor-pointer border-0 w-24 h-24 rounded-full flex items-center justify-center shadow-2xl">
+                        <img class="w-12 h-12" src="img/icon1.png" alt="">
+                    </div>
+                    <p class="text-center text-xl font-medium">Free Delivery</p>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <div
+                        class="bg-[#009688] hover:bg-[#014d45] duration-300 cursor-pointer border-0 w-24 h-24 rounded-full flex items-center justify-center shadow-2xl">
+                        <img class="w-12 h-12" src="img/icon2.png" alt="">
+                    </div>
+                    <p class="text-center text-xl font-medium">Money Back Guarantee</p>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <div
+                        class="bg-[#009688] hover:bg-[#014d45] duration-300 cursor-pointer border-0 w-24 h-24 rounded-full flex items-center justify-center shadow-2xl">
+                        <img class="w-12 h-12" src="img/icon3.png" alt="">
+                    </div>
+                    <p class="text-center text-xl font-medium">Always Support</p>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <div
+                        class="bg-[#009688] hover:bg-[#014d45] duration-300 cursor-pointer border-0 w-24 h-24 rounded-full flex items-center justify-center shadow-2xl">
+                        <img class="w-12 h-12" src="img/icon4.png" alt="">
+                    </div>
+                    <p class="text-center text-xl font-medium">Secure Payment</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="clothings-section" class="p-8 lg:p-16">
+            <div class="flex flex-col justify-center items-start">
+                <h3 class="text-3xl font-medium mb-8">Clothing for Men and Women</h3>
+                <ul id="clothings" class="grid grid-cols-2 gap-4 md:gap-8 sm:grid-cols-3 lg:grid-cols-4">
+                </ul>
+            </div>
+        </section>
+
+
+        <section id="about" class="p-8 lg:p-16 bg-gray-50">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">About Us</h2>
+
+                <p class="text-slate-600 leading-7">
+                    ShopLane is a modern clothing store for men and women.
+                    We focus on quality, fast delivery and customer satisfaction.
+                    Our mission is to bring stylish and affordable fashion to everyone.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- BASKET ACILIB BAGLANAN EKRAN-MODAL -->
+        <div style="display: none;" id="modal">
+            <div
+                class="fixed inset-0 p-4 flex flex-wrap justify-center items-center w-full h-full z-[1000] before:fixed before:inset-0 before:w-full before:h-full before:bg-[rgba(0,0,0,0.5)] overflow-auto">
+                <div class="w-full max-w-2xl bg-white shadow-lg rounded-lg p-6 relative">
+                    <div class="flex items-center pb-3 border-b border-gray-300">
+                        <h3 class="text-slate-900 text-xl font-semibold flex-1">Shopping Cart</h3>
+                        <svg onclick="opencart()" id="closeIcon" xmlns="http://www.w3.org/2000/svg"
+                            class="w-3.5 h-3.5 ml-2 cursor-pointer shrink-0 fill-gray-400 hover:fill-red-500"
+                            viewBox="0 0 320.591 320.591">
+                            <path
+                                d="M30.391 318.583a30.37 30.37 0 0 1-21.56-7.288c-11.774-11.844-11.774-30.973 0-42.817L266.643 10.665c12.246-11.459 31.462-10.822 42.921 1.424 10.362 11.074 10.966 28.095 1.414 39.875L51.647 311.295a30.366 30.366 0 0 1-21.256 7.288z"
+                                data-original="#000000"></path>
+                            <path
+                                d="M287.9 318.583a30.37 30.37 0 0 1-21.257-8.806L8.83 51.963C-2.078 39.225-.595 20.055 12.143 9.146c11.369-9.736 28.136-9.736 39.504 0l259.331 257.813c12.243 11.462 12.876 30.679 1.414 42.922-.456.487-.927.958-1.414 1.414a30.368 30.368 0 0 1-23.078 7.288z"
+                                data-original="#000000"></path>
+                        </svg>
+                    </div>
+                    <div class="my-6">
+                        <div id="cardContainer" class="bg-white divide-y divide-gray-300 px-4">
+                        </div>
+                        <div class="bg-gray-100 rounded-sm p-6 mt-8">
+                            <ul id="price" class="text-slate-500 font-medium divide-y divide-gray-300">
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="border-t border-gray-300 pt-6 flex justify-end gap-4">
+                        <button id="closeButton" type="button" onclick="opencart()"
+                            class="px-4 py-2.5 rounded-md text-slate-900 text-sm font-medium border-none outline-none tracking-wide bg-gray-200 hover:bg-gray-300 active:bg-gray-200 cursor-pointer">Continue
+                            Shopping</button>
+                        <button type="button"
+                            class="px-4 py-2.5 rounded-md text-white text-sm font-medium border-none outline-none tracking-wide bg-blue-600 hover:bg-blue-700 active:bg-blue-600 cursor-pointer">Proceed
+                            to checkout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="display: none;" id="wishlistModal">
+            <div
+                class="fixed inset-0 p-4 flex justify-center items-center w-full h-full z-[1000] before:fixed before:inset-0 before:bg-[rgba(0,0,0,0.5)] overflow-auto">
+
+                <div class="w-full max-w-2xl bg-white shadow-lg rounded-lg p-6 relative">
+
+                    <div class="flex items-center pb-3 border-b">
+                        <h3 class="text-xl font-semibold flex-1">Wishlist</h3>
+
+                        <svg onclick="toggleWishlistModal()" class="w-4 cursor-pointer fill-gray-400 hover:fill-red-500"
+                            viewBox="0 0 320.591 320.591">
+                            <path
+                                d="M30.391 318.583a30.37 30.37 0 0 1-21.56-7.288c-11.774-11.844-11.774-30.973 0-42.817L266.643 10.665c12.246-11.459 31.462-10.822 42.921 1.424 10.362 11.074 10.966 28.095 1.414 39.875L51.647 311.295a30.366 30.366 0 0 1-21.256 7.288z"
+                                data-original="#000000"></path>
+                            <path
+                                d="M287.9 318.583a30.37 30.37 0 0 1-21.257-8.806L8.83 51.963C-2.078 39.225-.595 20.055 12.143 9.146c11.369-9.736 28.136-9.736 39.504 0l259.331 257.813c12.243 11.462 12.876 30.679 1.414 42.922-.456.487-.927.958-1.414 1.414a30.368 30.368 0 0 1-23.078 7.288z"
+                                data-original="#000000"></path>
+                        </svg>
+                    </div>
+
+                    <div id="wishlistContainer" class="divide-y mt-4"></div>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-[#009688] text-white mt-16">
+        <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-10">
+
+            <!-- Brand -->
+            <div>
+                <h2 class="text-2xl font-bold mb-3">
+                    <span class="text-black">SHOP</span>LANE
+                </h2>
+                <p class="text-sm text-white/80 leading-6">
+                    ShopLane – men and women clothing store with fast delivery, secure payment and best quality
+                    products.
+                </p>
+
+                <div class="flex gap-3 mt-4">
+                    <i class="fa-brands fa-instagram text-xl cursor-pointer hover:text-black"></i>
+                    <i class="fa-brands fa-facebook text-xl cursor-pointer hover:text-black"></i>
+                    <i class="fa-brands fa-tiktok text-xl cursor-pointer hover:text-black"></i>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h3 class="text-lg font-semibold mb-3">Quick Links</h3>
+                <ul class="space-y-2 text-sm text-white/80">
+                    <li><a href="#top" class="hover:text-black">Home</a></li>
+                    <li><a href="#clothings-section" class="hover:text-black">Clothings</a></li>
+                    <li><a href="#about" class="hover:text-black">About Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Support -->
+            <div>
+                <h3 class="text-lg font-semibold mb-3">Support</h3>
+                <ul class="space-y-2 text-sm text-white/80">
+                    <li><a href="#" class="hover:text-black">FAQ</a></li>
+                    <li><a href="#" class="hover:text-black">Shipping & Delivery</a></li>
+                    <li><a href="#" class="hover:text-black">Returns & Refunds</a></li>
+                    <li><a href="#" class="hover:text-black">Size Guide</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div>
+                <h3 class="text-lg font-semibold mb-3">Contact</h3>
+                <ul class="space-y-2 text-sm text-white/80">
+                    <li>Email: support@shoplane.com</li>
+                    <li>Phone: +994 50 123 45 67</li>
+                    <li>Location: Baku, Azerbaijan</li>
+                    <li>Mon - Fri: 09:00 - 18:00</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="border-t border-white/20 mt-8">
+            <div
+                class="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row items-center justify-between text-sm text-white/70">
+
+                <p>© 2026 ShopLane. All rights reserved.</p>
+
+                <div class="flex gap-4 mt-3 md:mt-0">
+                    <i class="fa-brands fa-cc-visa text-xl"></i>
+                    <i class="fa-brands fa-cc-mastercard text-xl"></i>
+                    <i class="fa-solid fa-lock text-xl"></i>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        const progressCircle = document.querySelector(".autoplay-progress svg");
+        const progressContent = document.querySelector(".autoplay-progress span");
+        var swiper = new Swiper(".mySwiper", {
+            spaceBetween: 30,
+            centeredSlides: true,
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true
+            },
+            on: {
+                autoplayTimeLeft(s, time, progress) {
+                    progressCircle.style.setProperty("--progress", 1 - progress);
+                    progressContent.textContent = `${Math.ceil(time / 1000)}s`;
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
